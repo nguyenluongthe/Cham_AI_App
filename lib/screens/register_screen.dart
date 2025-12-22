@@ -52,13 +52,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 3),
-            ),
-          );
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const LoginScreen()),
-          );
-        }
+          ),
+        );
+        
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const LoginScreen()),
+        );
       }
     } catch (e) {
       if (mounted) {

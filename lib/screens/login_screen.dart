@@ -43,51 +43,14 @@ class _LoginScreenState extends State<LoginScreen> {
           const SnackBar(
             content: Text('🎉 Đăng nhập thành công! Chào mừng bạn trở lại.'),
             backgroundColor: Colors.green,
-                  duration: Duration(seconds: 4),
-                ),
-              );
-              await _authService.signOutFirebase();
-              return;
-            }
-
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const HomeScreen()),
-            );
-          }
-        } on firebase_auth.FirebaseException catch (e) {
-          // Nếu Firebase chưa được cấu hình, tự động chuyển sang Supabase
-          if (e.code == 'app-not-configured' || e.message?.contains('CONFIGURATION_NOT_FOUND') == true) {
-            if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Firebase chưa được cấu hình. Đang chuyển sang Supabase...'),
-                  backgroundColor: Colors.orange,
-                  duration: Duration(seconds: 2),
-                ),
-              );
-              // Tự động chuyển sang Supabase
-              setState(() => _authMethod = 'supabase');
-              await Future.delayed(const Duration(seconds: 1));
-              _login(); // Thử lại với Supabase
-              return;
-            }
-          }
-          throw e; // Ném lỗi khác lên catch bên ngoài
-        }
-      } else {
-        // Đăng nhập với Supabase
-        final response = await _authService.loginWithSupabase(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
+            duration: Duration(seconds: 2),
+          ),
         );
-
-        if (mounted && response.user != null) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
-          );
-        }
+        
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
+        );
       }
     } catch (e) {
       if (mounted) {
