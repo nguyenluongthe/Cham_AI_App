@@ -116,7 +116,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                     Text(
                       site['name'],
                       style: TextStyle(
-                        fontSize: titleSize,
+                        fontSize: ResponsiveHelper.getTitleSize(context),
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF8B1538),
                       ),
@@ -130,7 +130,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                         Text(
                           site['location'],
                           style: TextStyle(
-                            fontSize: bodySize,
+                            fontSize: ResponsiveHelper.getBodySize(context),
                             color: Colors.grey,
                           ),
                         ),
@@ -148,7 +148,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                     Text(
                       'Bia đá tại địa điểm này (${inscriptions.length})',
                       style: TextStyle(
-                        fontSize: bodySize + 2,
+                        fontSize: ResponsiveHelper.getBodySize(context) + 2,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -236,7 +236,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final screenPadding = ResponsiveHelper.getScreenPadding(context);
+    final padding = ResponsiveHelper.getPadding(context);
     final titleSize = ResponsiveHelper.getTitleSize(context);
     final bodySize = ResponsiveHelper.getBodySize(context);
     final spacing = ResponsiveHelper.getSpacing(context);
@@ -273,7 +273,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
               ),
               child: SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+                  padding: EdgeInsets.fromLTRB(padding, 16, padding, padding),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -287,7 +287,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                 Row(
                                   children: [
                                     Container(
-                                      padding: const EdgeInsets.all(8),
+                                      padding: EdgeInsets.all(spacing / 2),
                                       decoration: BoxDecoration(
                                         color: Colors.white.withOpacity(0.2),
                                         borderRadius: BorderRadius.circular(12),
@@ -295,10 +295,10 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                       child: const Icon(
                                         Icons.temple_buddhist_rounded,
                                         color: Colors.white,
-                                        size: 28,
+                                        size: 24,
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
+                                    SizedBox(width: spacing),
                                     Expanded(
                                       child: Text(
                                         'Champa Heritage Explorer',
@@ -312,11 +312,11 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 12),
+                                SizedBox(height: spacing),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: spacing,
+                                    vertical: spacing / 2,
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colors.white.withOpacity(0.25),
@@ -326,21 +326,24 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                       width: 1,
                                     ),
                                   ),
-                                  child: const Row(
+                                  child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
                                         Icons.explore_rounded,
-                                        size: 16,
+                                        size: 14,
                                         color: Colors.white,
                                       ),
-                                      SizedBox(width: 6),
-                                      Text(
-                                        'Khám phá huyền thoại Champa',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
+                                      SizedBox(width: spacing / 3),
+                                      Flexible(
+                                        child: Text(
+                                          'Khám phá huyền thoại Champa',
+                                          style: TextStyle(
+                                            fontSize: bodySize - 1,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ],
@@ -349,7 +352,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: spacing),
                           Container(
                             decoration: BoxDecoration(
                               color: Colors.white,
@@ -368,23 +371,23 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                 onTap: _startTour,
                                 borderRadius: BorderRadius.circular(16),
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 20,
-                                    vertical: 14,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: padding,
+                                    vertical: spacing,
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       const Icon(
                                         Icons.route_rounded,
-                                        size: 20,
+                                        size: 18,
                                         color: Color(0xFFA4083C),
                                       ),
-                                      const SizedBox(width: 8),
-                                      const Text(
+                                      SizedBox(width: spacing / 2),
+                                      Text(
                                         'Bắt đầu Tour',
                                         style: TextStyle(
-                                          fontSize: 15,
+                                          fontSize: bodySize,
                                           fontWeight: FontWeight.w600,
                                           color: Color(0xFFA4083C),
                                         ),
@@ -397,24 +400,27 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          _buildStatChip(
-                            icon: Icons.location_on_rounded,
-                            label: '6 Di tích',
-                          ),
-                          const SizedBox(width: 8),
-                          _buildStatChip(
-                            icon: Icons.description_rounded,
-                            label: 'Hàng trăm bia đá',
-                          ),
-                          const SizedBox(width: 8),
-                          _buildStatChip(
-                            icon: Icons.workspace_premium_rounded,
-                            label: 'UNESCO',
-                          ),
-                        ],
+                      SizedBox(height: spacing),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            _buildStatChip(
+                              icon: Icons.location_on_rounded,
+                              label: '6 Di tích',
+                            ),
+                            SizedBox(width: spacing / 2),
+                            _buildStatChip(
+                              icon: Icons.description_rounded,
+                              label: 'Hàng trăm bia đá',
+                            ),
+                            SizedBox(width: spacing / 2),
+                            _buildStatChip(
+                              icon: Icons.workspace_premium_rounded,
+                              label: 'UNESCO',
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -425,7 +431,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
             // Site List - Travel Card Style
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(padding),
                 itemCount: _heritageSites.length,
                 itemBuilder: (context, index) {
                   final site = _heritageSites[index];
@@ -438,7 +444,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
 
                   return AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
-                    margin: const EdgeInsets.only(bottom: 20),
+                    margin: EdgeInsets.only(bottom: spacing),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(28),
                       boxShadow: [
@@ -532,9 +538,9 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                   ),
                                   // Content Overlay
                                   Positioned(
-                                    left: 20,
-                                    right: 20,
-                                    bottom: 20,
+                                    left: padding,
+                                    right: padding,
+                                    bottom: padding,
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
@@ -555,7 +561,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                             ],
                                           ),
                                         ),
-                                        const SizedBox(height: 8),
+                                        SizedBox(height: spacing / 2),
                                         // Location
                                         Row(
                                           children: [

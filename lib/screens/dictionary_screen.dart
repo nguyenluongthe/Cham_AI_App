@@ -234,16 +234,19 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   Widget _buildSearchTypeSelector() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        children: [
-          _buildTypeChip('Tất cả', 'all'),
-          const SizedBox(width: 8),
-          _buildTypeChip('Latin', 'latin'),
-          const SizedBox(width: 8),
-          _buildTypeChip('Tiếng Việt', 'vietnamese'),
-          const SizedBox(width: 8),
-          _buildTypeChip('Chữ Chăm', 'champa'),
-        ],
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            _buildTypeChip('Tất cả', 'all'),
+            const SizedBox(width: 8),
+            _buildTypeChip('Latin', 'latin'),
+            const SizedBox(width: 8),
+            _buildTypeChip('Tiếng Việt', 'vietnamese'),
+            const SizedBox(width: 8),
+            _buildTypeChip('Chữ Chăm', 'champa'),
+          ],
+        ),
       ),
     );
   }

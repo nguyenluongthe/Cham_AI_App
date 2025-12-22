@@ -153,15 +153,6 @@ class _CorpusExplorerScreenState extends State<CorpusExplorerScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Corpus Explorer',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white70,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -169,7 +160,7 @@ class _CorpusExplorerScreenState extends State<CorpusExplorerScreen> {
           ),
         ),
         title: const Text(
-          'Thư viện Bia',
+          '',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -635,23 +626,6 @@ class _CorpusExplorerScreenState extends State<CorpusExplorerScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: maroonColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      'STT: ${inscription.stt}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
                   Text(
                     inscription.name,
                     style: TextStyle(

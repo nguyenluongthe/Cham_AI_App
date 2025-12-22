@@ -817,7 +817,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Icon(Icons.copyright_rounded, color: Color(0xFF795548)),
             SizedBox(width: 8),
-            Text('Giấy phép & License'),
+            Flexible(
+              child: Text(
+                'Giấy phép & License',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         content: const SingleChildScrollView(
