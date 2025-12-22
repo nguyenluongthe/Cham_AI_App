@@ -56,6 +56,7 @@ class AuthService {
         email: email,
         password: password,
         data: {'name': name},
+        emailRedirectTo: null, // Tắt email confirmation
       );
       return response;
     } catch (e) {
