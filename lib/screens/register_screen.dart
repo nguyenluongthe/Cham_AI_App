@@ -21,7 +21,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  String _authMethod = 'supabase'; // 'firebase' hoặc 'supabase'
 
   @override
   void dispose() {
@@ -38,66 +37,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = true);
 
     try {
-      if (_authMethod == 'firebase') {
-        try {
-          // Đăng ký với Firebase
-          final userCredential = await _authService.registerWithFirebase(
-            email: _emailController.text.trim(),
-            password: _passwordController.text,
-            name: _nameController.text.trim(),
-          );
+      // Đăng ký với Supabase
+      final response = await _authService.registerWithSupabase(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        name: _nameController.text.trim(),
+      );
 
-          if (mounted && userCredential != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Đăng ký thành công! Vui lòng kiểm tra email để xác thực.',
-                ),
-                backgroundColor: Colors.green,
-                duration: Duration(seconds: 5),
-              ),
-            );
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const LoginScreen()),
-            );
-          }
-        } on firebase_auth.FirebaseException catch (e) {
-          // Nếu Firebase chưa được cấu hình, tự động chuyển sang Supabase
-          if (e.code == 'app-not-configured' || e.message?.contains('CONFIGURATION_NOT_FOUND') == true) {
-            if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Firebase chưa được cấu hình. Đang chuyển sang Supabase...'),
-                  backgroundColor: Colors.orange,
-                  duration: Duration(seconds: 2),
-                ),
-              );
-              // Tự động chuyển sang Supabase
-              setState(() => _authMethod = 'supabase');
-              await Future.delayed(const Duration(seconds: 1));
-              _register(); // Thử lại với Supabase
-              return;
-            }
-          }
-          throw e; // Ném lỗi khác lên catch bên ngoài
-        }
-      } else {
-        // Đăng ký với Supabase
-        final response = await _authService.registerWithSupabase(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-          name: _nameController.text.trim(),
-        );
-
-        if (mounted && response.user != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Đăng ký thành công! Vui lòng kiểm tra email để xác thực.',
-              ),
-              backgroundColor: Colors.green,
-              duration: Duration(seconds: 5),
+      if (mounted && response.user != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Đăng ký thành công!',
+            ),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 3),
             ),
           );
           Navigator.pushReplacement(
@@ -246,102 +200,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         key: _formKey,
                         child: Column(
                           children: [
-                            // Chọn phương thức đăng ký
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          _authMethod = 'firebase';
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(vertical: 12),
-                                        decoration: BoxDecoration(
-                                          color: _authMethod == 'firebase' 
-                                              ? const Color(0xFF8B1538) 
-                                              : Colors.transparent,
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.fireplace,
-                                              color: _authMethod == 'firebase' 
-                                                  ? Colors.white 
-                                                  : Colors.grey.shade600,
-                                              size: 18,
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              'Firebase',
-                                              style: TextStyle(
-                                                color: _authMethod == 'firebase' 
-                                                    ? Colors.white 
-                                                    : Colors.grey.shade600,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 13,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          _authMethod = 'supabase';
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(vertical: 12),
-                                        decoration: BoxDecoration(
-                                          color: _authMethod == 'supabase' 
-                                              ? const Color(0xFF8B1538) 
-                                              : Colors.transparent,
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.cloud_outlined,
-                                              color: _authMethod == 'supabase' 
-                                                  ? Colors.white 
-                                                  : Colors.grey.shade600,
-                                              size: 18,
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              'Supabase',
-                                              style: TextStyle(
-                                                color: _authMethod == 'supabase' 
-                                                    ? Colors.white 
-                                                    : Colors.grey.shade600,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 13,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
                             // Name field
                             TextFormField(
                               controller: _nameController,
