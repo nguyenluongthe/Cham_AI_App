@@ -18,7 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _authService = AuthService();
   bool _isLoading = false;
   bool _obscurePassword = true;
-  String _authMethod = 'firebase'; // 'firebase' hoặc 'supabase'
+  String _authMethod = 'supabase'; // 'firebase' hoặc 'supabase'
 
   @override
   void dispose() {
@@ -34,30 +34,51 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       if (_authMethod == 'firebase') {
-        // Đăng nhập với Firebase
-        final userCredential = await _authService.loginWithFirebase(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
-
-        if (mounted && userCredential != null) {
-          // Kiểm tra email đã xác thực chưa
-          if (userCredential.user?.emailVerified == false) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Vui lòng xác thực email trước khi đăng nhập.'),
-                backgroundColor: Colors.orange,
-                duration: Duration(seconds: 4),
-              ),
-            );
-            await _authService.signOutFirebase();
-            return;
-          }
-
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
+        try {
+          // Đăng nhập với Firebase
+          final userCredential = await _authService.loginWithFirebase(
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
           );
+
+          if (mounted && userCredential != null) {
+            // Kiểm tra email đã xác thực chưa
+            if (userCredential.user?.emailVerified == false) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Vui lòng xác thực email trước khi đăng nhập.'),
+                  backgroundColor: Colors.orange,
+                  duration: Duration(seconds: 4),
+                ),
+              );
+              await _authService.signOutFirebase();
+              return;
+            }
+
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
+            );
+          }
+        } on firebase_auth.FirebaseException catch (e) {
+          // Nếu Firebase chưa được cấu hình, tự động chuyển sang Supabase
+          if (e.code == 'app-not-configured' || e.message?.contains('CONFIGURATION_NOT_FOUND') == true) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Firebase chưa được cấu hình. Đang chuyển sang Supabase...'),
+                  backgroundColor: Colors.orange,
+                  duration: Duration(seconds: 2),
+                ),
+              );
+              // Tự động chuyển sang Supabase
+              setState(() => _authMethod = 'supabase');
+              await Future.delayed(const Duration(seconds: 1));
+              _login(); // Thử lại với Supabase
+              return;
+            }
+          }
+          throw e; // Ném lỗi khác lên catch bên ngoài
         }
       } else {
         // Đăng nhập với Supabase
@@ -238,7 +259,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
                                               Icon(
-                                                Icons.firebase,
+                                                Icons.fireplace,
                                                 color: _authMethod == 'firebase' 
                                                     ? Colors.white 
                                                     : Colors.grey.shade600,
