@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'welcome_screen.dart';
+import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,6 +15,7 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
+  bool _isCheckingAuth = false;
 
   @override
   void initState() {
@@ -39,16 +42,51 @@ class _SplashScreenState extends State<SplashScreen>
     ));
 
     _controller.forward();
+    _checkAuthAndNavigate();
+  }
 
-    // Chuyển sang màn hình welcome sau 3 giây
-    Future.delayed(const Duration(seconds: 3), () {
+  Future<void> _checkAuthAndNavigate() async {
+    setState(() {
+      _isCheckingAuth = true;
+    });
+
+    // Đợi animation hoàn thành
+    await Future.delayed(const Duration(milliseconds: 2500));
+
+    try {
+      // Kiểm tra phiên đăng nhập hiện tại
+      final session = Supabase.instance.client.auth.currentSession;
+      
+      if (mounted) {
+        if (session != null) {
+          // Đã đăng nhập - chuyển thẳng đến màn hình chính
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
+          );
+        } else {
+          // Chưa đăng nhập - chuyển đến màn hình welcome
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const WelcomeScreen()),
+          );
+        }
+      }
+    } catch (e) {
+      // Nếu có lỗi, chuyển đến màn hình welcome
       if (mounted) {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const WelcomeScreen()),
         );
       }
-    });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isCheckingAuth = false;
+        });
+      }
+    }
   }
 
   @override
@@ -160,11 +198,27 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                       ),
                       const SizedBox(height: 60),
-                      const CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          Color(0xFFD4A574),
-                        ),
-                        strokeWidth: 3,
+                      // Loading indicator với text
+                      Column(
+                        children: [
+                          const CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              Color(0xFFD4A574),
+                            ),
+                            strokeWidth: 3,
+                          ),
+                          if (_isCheckingAuth) ...[
+                            const SizedBox(height: 16),
+                            const Text(
+                              'Đang kiểm tra phiên đăng nhập...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.white70,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ],
                   ),
