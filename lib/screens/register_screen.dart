@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+import '../services/auth_service.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
 
@@ -16,9 +17,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   final _nameController = TextEditingController();
+  final _authService = AuthService();
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  String _authMethod = 'firebase'; // 'firebase' hoặc 'supabase'
 
   @override
   void dispose() {
@@ -35,21 +38,45 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = true);
 
     try {
-      final response = await Supabase.instance.client.auth.signUp(
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-        data: {
-          'name': _nameController.text.trim(),
-        },
-      );
+      if (_authMethod == 'firebase') {
+        // Đăng ký với Firebase
+        final userCredential = await _authService.registerWithFirebase(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          name: _nameController.text.trim(),
+        );
 
-      if (mounted) {
-        if (response.user != null) {
+        if (mounted && userCredential != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Đăng ký thành công! Vui lòng kiểm tra email để xác thực.'),
+              content: Text(
+                'Đăng ký thành công! Vui lòng kiểm tra email để xác thực.',
+              ),
               backgroundColor: Colors.green,
-              duration: Duration(seconds: 4),
+              duration: Duration(seconds: 5),
+            ),
+          );
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const LoginScreen()),
+          );
+        }
+      } else {
+        // Đăng ký với Supabase
+        final response = await _authService.registerWithSupabase(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          name: _nameController.text.trim(),
+        );
+
+        if (mounted && response.user != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Đăng ký thành công! Vui lòng kiểm tra email để xác thực.',
+              ),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 5),
             ),
           );
           Navigator.pushReplacement(
@@ -58,11 +85,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
           );
         }
       }
-    } on AuthException catch (e) {
+    } on firebase_auth.FirebaseAuthException catch (e) {
       if (mounted) {
+        String message;
+        switch (e.code) {
+          case 'weak-password':
+            message = 'Mật khẩu quá yếu. Vui lòng chọn mật khẩu mạnh hơn.';
+            break;
+          case 'email-already-in-use':
+            message = 'Email này đã được sử dụng.';
+            break;
+          case 'invalid-email':
+            message = 'Email không hợp lệ.';
+            break;
+          default:
+            message = 'Đăng ký thất bại: ${e.message}';
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(e.message),
+            content: Text(message),
             backgroundColor: Colors.red,
           ),
         );
@@ -70,8 +111,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Đã xảy ra lỗi. Vui lòng thử lại.'),
+          SnackBar(
+            content: Text('Đã xảy ra lỗi: ${e.toString()}'),
             backgroundColor: Colors.red,
           ),
         );
@@ -110,58 +151,65 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             ),
             SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 12),
-                    // Logo
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD4A574),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
-                            blurRadius: 15,
-                            spreadRadius: 3,
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(height: 16),
+                          // Logo với chữ Chăm
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFD4A574),
+                              borderRadius: BorderRadius.circular(20),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 15,
+                                  spreadRadius: 3,
+                                ),
+                              ],
+                            ),
+                            child: const Text(
+                              'ꨀꨟꪌ\nꨀꨔꪌ',
+                              style: TextStyle(
+                                fontSize: 48,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF8B1538),
+                                height: 1.2,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
                           ),
-                        ],
-                      ),
-                      child: const Text(
-                        'ꨀꨟꪌ\nꨀꨔꪌ',
-                        style: TextStyle(
-                          fontSize: 36,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF8B1538),
-                          height: 1.2,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'ĐĂNG KÝ',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFFD4A574),
-                        letterSpacing: 2,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Tạo tài khoản mới',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.white70,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    // Form đăng ký
-                    Container(
-                      padding: const EdgeInsets.all(16),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'ĐĂNG KÝ',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFFD4A574),
+                              letterSpacing: 2,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Tạo tài khoản mới',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.white70,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          // Form đăng ký
+                          Container(
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.95),
                         borderRadius: BorderRadius.circular(20),
@@ -177,6 +225,102 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         key: _formKey,
                         child: Column(
                           children: [
+                            // Chọn phương thức đăng ký
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade100,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          _authMethod = 'firebase';
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 12),
+                                        decoration: BoxDecoration(
+                                          color: _authMethod == 'firebase' 
+                                              ? const Color(0xFF8B1538) 
+                                              : Colors.transparent,
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.firebase,
+                                              color: _authMethod == 'firebase' 
+                                                  ? Colors.white 
+                                                  : Colors.grey.shade600,
+                                              size: 18,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text(
+                                              'Firebase',
+                                              style: TextStyle(
+                                                color: _authMethod == 'firebase' 
+                                                    ? Colors.white 
+                                                    : Colors.grey.shade600,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          _authMethod = 'supabase';
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 12),
+                                        decoration: BoxDecoration(
+                                          color: _authMethod == 'supabase' 
+                                              ? const Color(0xFF8B1538) 
+                                              : Colors.transparent,
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.cloud_outlined,
+                                              color: _authMethod == 'supabase' 
+                                                  ? Colors.white 
+                                                  : Colors.grey.shade600,
+                                              size: 18,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text(
+                                              'Supabase',
+                                              style: TextStyle(
+                                                color: _authMethod == 'supabase' 
+                                                    ? Colors.white 
+                                                    : Colors.grey.shade600,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 13,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 12),
                             // Name field
                             TextFormField(
                               controller: _nameController,
@@ -197,7 +341,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 return null;
                               },
                             ),
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 12),
                             // Email field
                             TextFormField(
                               controller: _emailController,
@@ -222,7 +366,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 return null;
                               },
                             ),
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 12),
                             // Password field
                             TextFormField(
                               controller: _passwordController,
@@ -299,11 +443,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 return null;
                               },
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 12),
                             // Nút đăng ký
                             SizedBox(
                               width: double.infinity,
-                              height: 48,
+                              height: 46,
                               child: ElevatedButton(
                                 onPressed: _isLoading ? null : _register,
                                 style: ElevatedButton.styleFrom(
@@ -341,14 +485,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     // Chuyển sang đăng nhập
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const Text(
                           'Đã có tài khoản? ',
-                          style: TextStyle(color: Colors.white, fontSize: 13),
+                          style: TextStyle(color: Colors.white, fontSize: 14),
                         ),
                         TextButton(
                           onPressed: () {
@@ -369,17 +513,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             style: TextStyle(
                               color: Color(0xFFD4A574),
                               fontWeight: FontWeight.bold,
-                              fontSize: 13,
+                              fontSize: 14,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                   ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
