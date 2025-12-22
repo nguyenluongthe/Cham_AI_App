@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/inscription_model.dart';
 import '../providers/inscription_provider.dart';
+import '../utils/responsive_helper.dart';
 import 'inscription_detail_screen.dart';
 
 class HeritageMapScreen extends StatefulWidget {
@@ -114,8 +115,8 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                   children: [
                     Text(
                       site['name'],
-                      style: const TextStyle(
-                        fontSize: 24,
+                      style: TextStyle(
+                        fontSize: titleSize,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF8B1538),
                       ),
@@ -128,8 +129,8 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                         const SizedBox(width: 4),
                         Text(
                           site['location'],
-                          style: const TextStyle(
-                            fontSize: 14,
+                          style: TextStyle(
+                            fontSize: bodySize,
                             color: Colors.grey,
                           ),
                         ),
@@ -146,8 +147,8 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                     const SizedBox(height: 24),
                     Text(
                       'Bia đá tại địa điểm này (${inscriptions.length})',
-                      style: const TextStyle(
-                        fontSize: 18,
+                      style: TextStyle(
+                        fontSize: bodySize + 2,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -235,6 +236,11 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenPadding = ResponsiveHelper.getScreenPadding(context);
+    final titleSize = ResponsiveHelper.getTitleSize(context);
+    final bodySize = ResponsiveHelper.getBodySize(context);
+    final spacing = ResponsiveHelper.getSpacing(context);
+    
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -293,11 +299,11 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 12),
-                                    const Expanded(
+                                    Expanded(
                                       child: Text(
                                         'Champa Heritage Explorer',
                                         style: TextStyle(
-                                          fontSize: 26,
+                                          fontSize: titleSize + 2,
                                           fontWeight: FontWeight.w800,
                                           color: Colors.white,
                                           letterSpacing: 0.5,
@@ -535,8 +541,8 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                         // Title
                                         Text(
                                           site['name'],
-                                          style: const TextStyle(
-                                            fontSize: 28,
+                                          style: TextStyle(
+                                            fontSize: titleSize + 4,
                                             fontWeight: FontWeight.w800,
                                             color: Colors.white,
                                             letterSpacing: 0.5,
@@ -756,10 +762,10 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
+                                      Text(
                                         'Tour Khám Phá',
                                         style: TextStyle(
-                                          fontSize: 24,
+                                          fontSize: titleSize,
                                           fontWeight: FontWeight.w800,
                                           color: Color(0xFFA4083C),
                                           letterSpacing: 0.5,
@@ -768,7 +774,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                       Text(
                                         'Điểm ${_currentTourStep + 1}/${_heritageSites.length} • Hành trình Champa',
                                         style: TextStyle(
-                                          fontSize: 13,
+                                          fontSize: bodySize - 1,
                                           color: Colors.grey[600],
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -827,8 +833,8 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                       Expanded(
                                         child: Text(
                                           _heritageSites[_currentTourStep]['name'],
-                                          style: const TextStyle(
-                                            fontSize: 22,
+                                          style: TextStyle(
+                                            fontSize: titleSize - 2,
                                             fontWeight: FontWeight.w800,
                                             color: Color(0xFFA4083C),
                                           ),
@@ -850,7 +856,7 @@ class _HeritageMapScreenState extends State<HeritageMapScreen> {
                                         child: Text(
                                           _heritageSites[_currentTourStep]['location'],
                                           style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: bodySize,
                                             color: Colors.grey[700],
                                             fontWeight: FontWeight.w500,
                                           ),

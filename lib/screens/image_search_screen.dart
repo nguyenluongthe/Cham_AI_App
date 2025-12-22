@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/image_search_service.dart';
 import '../models/inscription_model.dart';
+import '../utils/responsive_helper.dart';
 import 'inscription_detail_screen.dart';
 
 class ImageSearchScreen extends StatefulWidget {
@@ -386,7 +387,7 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
                 child: Column(
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: const Color(0xFFD4A574),
                         shape: BoxShape.circle,
@@ -400,25 +401,25 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
                       ),
                       child: const Icon(
                         Icons.search,
-                        size: 48,
+                        size: 42,
                         color: Color(0xFF8B1538),
                       ),
                     ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   const Text(
                     'Tìm kiếm bằng ảnh',
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      letterSpacing: 1,
+                      letterSpacing: 0.8,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   const Text(
                     'Chụp hoặc chọn ảnh bia Chăm để dịch thuật',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 13,
                       color: Colors.white70,
                     ),
                     textAlign: TextAlign.center,
@@ -426,12 +427,12 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
 
             // Thông báo cho web user
             if (kIsWeb)
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 decoration: BoxDecoration(
                   color: const Color(0xFFD4A574).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
@@ -445,9 +446,9 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
                     Icon(
                       Icons.info_outline,
                       color: const Color(0xFF8B1538),
-                      size: 20,
+                      size: 18,
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Lưu ý: Chức năng camera có thể yêu cầu cấp quyền trên trình duyệt',
@@ -835,12 +836,13 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(16),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: isPrimary
                         ? const Color(0xFFD4A574)
@@ -849,22 +851,26 @@ class _ImageSearchScreenState extends State<ImageSearchScreen> {
                   ),
                   child: Icon(
                     icon,
-                    size: 32,
+                    size: 28,
                     color: isPrimary
                         ? const Color(0xFF8B1538)
                         : const Color(0xFF8B1538),
                   ),
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: isPrimary ? Colors.white : const Color(0xFF8B1538),
-                    letterSpacing: 0.5,
+                const SizedBox(height: 8),
+                Flexible(
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: isPrimary ? Colors.white : const Color(0xFF8B1538),
+                      letterSpacing: 0.3,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ],
             ),
