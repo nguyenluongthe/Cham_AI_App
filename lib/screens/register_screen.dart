@@ -48,7 +48,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Đăng ký thành công!',
+              '🎉 Đăng ký thành công! Vui lòng đăng nhập.',
             ),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 3),
@@ -60,35 +60,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
           );
         }
       }
-    } on firebase_auth.FirebaseAuthException catch (e) {
+    } catch (e) {
       if (mounted) {
-        String message;
-        switch (e.code) {
-          case 'weak-password':
-            message = 'Mật khẩu quá yếu. Vui lòng chọn mật khẩu mạnh hơn.';
-            break;
-          case 'email-already-in-use':
-            message = 'Email này đã được sử dụng.';
-            break;
-          case 'invalid-email':
-            message = 'Email không hợp lệ.';
-            break;
-          default:
-            message = 'Đăng ký thất bại: ${e.message}';
+        String message = 'Đăng ký thất bại. Vui lòng thử lại!';
+        
+        // Xử lý các lỗi Supabase cụ thể
+        final errorString = e.toString().toLowerCase();
+        if (errorString.contains('user already registered') || 
+            errorString.contains('email already exists') ||
+            errorString.contains('already in use')) {
+          message = 'Email này đã được đăng ký. Vui lòng đăng nhập!';
+        } else if (errorString.contains('password') && 
+                   (errorString.contains('short') || errorString.contains('weak'))) {
+          message = 'Mật khẩu phải có ít nhất 6 ký tự!';
+        } else if (errorString.contains('invalid email')) {
+          message = 'Địa chỉ email không hợp lệ!';
+        } else if (errorString.contains('network')) {
+          message = 'Lỗi kết nối mạng. Vui lòng thử lại!';
+        } else if (errorString.contains('rate limit')) {
+          message = 'Thao tác quá nhanh. Vui lòng đợi chút!';
         }
+        
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(message),
             backgroundColor: Colors.red,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Đã xảy ra lỗi: ${e.toString()}'),
-            backgroundColor: Colors.red,
+            duration: const Duration(seconds: 4),
           ),
         );
       }
