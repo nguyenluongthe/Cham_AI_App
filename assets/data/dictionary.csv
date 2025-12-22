@@ -1,0 +1,53 @@
+champa_word,latin_transcription,vietnamese_meaning,english_meaning,word_type,examples,etymology,related_words,usage_count
+po ku,po ku,Vua; đức vua,King; His Majesty,noun,"Y.P.K. vijaya śrī harivarmmadeva|Y.P.K. śrī jaya īśānabhadreśvara",Từ tiếng Chăm cổ chỉ người cầm quyền tối cao,yāṅ;vijaya;rāja,42
+yāṅ,yāṅ,Ngài; đấng (tôn xưng),Lord; honorific title,particle,"yāṅ· po ku|yāṅ· śrī",Tiếp đầu ngữ tôn kính trong tiếng Chăm,po ku;śrī,156
+śrī,śrī,Thịnh vượng; tôn kính; may mắn,Prosperity; honorific prefix; fortune,particle,"śrī harivarmmadeva|śrī jaya īśānabhadreśvara|śrī yuvarāja",Tiếp đầu ngữ tôn kính từ tiếng Phạn,yāṅ;vijaya,203
+vijaya,vijaya,Chiến thắng; thắng lợi,Victory; victorious,noun/adjective,"po ku vijaya|śrī vijaya",Từ tiếng Phạn thường dùng trong tên vua,jaya;śrī,67
+jaya,jaya,Chiến thắng; vinh quang,Victory; glory,noun,"śrī jaya|jaya indravarman",Từ tiếng Phạn có nghĩa tương tự vijaya,vijaya;śrī,89
+śakarāja,śakarāja,Vua Śaka; kỷ nguyên Śaka,Śaka king; Śaka era,noun,"di śakarāja 913|śakarāja 1050",Từ tiếng Phạn chỉ hệ thống niên đại của Ấn Độ,kāla;saṃvat,85
+kāla,kāla,Thời gian; thời điểm; lúc,Time; moment; when,noun,"kāla yāṅ· po ku|kāla oy·",Từ tiếng Phạn chỉ thời gian,śakarāja;vulān,45
+vulān,vulān,Tháng,Month,noun,"vulān· 4|di vulān· 10|vulān· jyeṣṭha",Từ tiếng Chăm cổ chỉ tháng trong năm,kāla;huriy,78
+huriy,huriy,Ngày (trong tháng),Day (of month),noun,"huriy· 5|huriy· 10",Từ tiếng Chăm chỉ ngày trong tháng,vulān;kāla,63
+di,di,Trong; vào; ở,In; on; at,preposition,"di śakarāja 913|di vulān· 4|di bhūmimaṇḍala niy·",Giới từ chỉ thời gian và địa điểm,vuḥ;ṅan,234
+punaḥ,punaḥ,Lại; một lần nữa; thiết lập lại,Again; once more; re-establish,adverb,"punaḥ yāṅ· po ku|punaḥ karaṇa",Từ tiếng Phạn chỉ hành động lặp lại,karaṇa;sthāpita,28
+karaṇa,karaṇa,Làm; tạo dựng; thiết lập,To make; to create; to establish,verb,"karaṇa kīrtti yaśa|karaṇa liṅga",Từ tiếng Phạn động từ chỉ hành động tạo dựng,punaḥ;sthāpita,34
+kīrtti,kīrtti,Danh tiếng; thanh danh,Fame; glory; reputation,noun,"karaṇa kīrtti yaśa|kīrtti yaśa",Từ tiếng Phạn chỉ danh tiếng và uy tín,yaśa;vijaya,29
+yaśa,yaśa,Vinh quang; vinh dự; danh vọng,Glory; honor; fame,noun,"karaṇa kīrtti yaśa|yaśa di bhūmimaṇḍala",Từ tiếng Phạn chỉ vinh quang và danh dự,kīrtti;śrī,31
+bhūmimaṇḍala,bhūmimaṇḍala,Vương quốc; lãnh thổ; đất đai,Kingdom; realm; earthly domain,noun,"di bhūmimaṇḍala niy·|bhūmimaṇḍala śrī campa",Từ tiếng Phạn chỉ vương quốc hoặc lãnh thổ,prithivī;rājya,38
+niy,niy,Này; ở đây,This; here,demonstrative,"bhūmimaṇḍala niy·|di niy·",Đại từ chỉ định trong tiếng Chăm,nan;anan,187
+nan,nan,Đó; ấy; kia,That; those,demonstrative,"nan urāṅ·|di nan",Đại từ chỉ định xa trong tiếng Chăm,niy;anan,142
+deva,deva,Thần; vị thần; thần thánh,God; deity; divine,noun,"harivarmmadeva|bhadreśvara deva|śivadeva",Từ tiếng Phạn chỉ thần thánh,īśvara;devī,156
+īśvara,īśvara,Chúa; thần linh; đấng tối cao,Lord; deity; supreme being,noun,"īśānabhadreśvara|maheśvara|parameśvara",Từ tiếng Phạn chỉ thần linh hoặc đấng tối cao,deva;śiva,94
+śiva,śiva,Thần Śiva; thần hủy diệt,Shiva; the destroyer god,proper noun,"śivadeva|śivaliṅga|mahādeva śiva",Tên thần Hindu - thần hủy diệt và tái tạo,īśvara;maheśvara,78
+liṅga,liṅga,Linh-ga; biểu tượng thần Śiva,Linga; symbol of Shiva,noun,"śivaliṅga|sthāpita liṅga|karaṇa liṅga",Biểu tượng thờ cúng thần Śiva,śiva;yoni,67
+sthāpita,sthāpita,Thiết lập; dựng lên; cài đặt,Established; erected; installed,verb,"sthāpita liṅga|sthāpita devī",Từ tiếng Phạn chỉ việc thiết lập hoặc dựng,karaṇa;punaḥ,41
+rāja,rāja,Vua; vương,King; monarch,noun,"mahārāja|rājaputra|rājya",Từ tiếng Phạn chỉ vua,po ku;adhirāja,52
+mahārāja,mahārāja,Đại vương; vua lớn,Great king; emperor,noun,"śrī mahārāja|mahārāja campa",Từ tiếng Phạn chỉ vua vĩ đại,rāja;adhirāja,37
+yuvarāja,yuvarāja,Thái tử; hoàng tử kế vị,Crown prince; heir apparent,noun,"śrī yuvarāja|yuvarāja rudravarman",Từ tiếng Phạn chỉ người kế vị ngai vàng,rāja;kumāra,23
+rājya,rājya,Vương quốc; triều đại,Kingdom; reign,noun,"rājya campa|di rājya",Từ tiếng Phạn chỉ vương quốc,rāja;bhūmimaṇḍala,29
+dharma,dharma,Đạo đức; pháp; giáo lý,Righteousness; law; doctrine,noun,"dharmarāja|dharmavijaya|śrīdharma",Từ tiếng Phạn chỉ đạo đức và giáo lý,puṇya;śīla,68
+puṇya,puṇya,Phước đức; công đức,Merit; virtue; good deed,noun,"karaṇa puṇya|puṇya dharma",Từ tiếng Phạn chỉ công đức,dharma;kuśala,54
+maṅgala,maṅgala,Cát tường; may mắn,Auspicious; fortunate,adjective,"maṅgala kāla|maṅgala dina",Từ tiếng Phạn chỉ điều may mắn,śubha;kalyāṇa,31
+nakṣatra,nakṣatra,Chòm sao; tinh tú,Constellation; lunar mansion,noun,"maghanakṣatra|puṣyanakṣatra",Từ tiếng Phạn chỉ chòm sao trong chiêm tinh,graha;tithi,48
+lagna,lagna,Cung hoàng đạo; cung thăng,Ascendant; rising sign,noun,"vṛścikalagna|mīnalagna",Từ tiếng Phạn chỉ cung hoàng đạo lên,nakṣatra;rāśi,35
+vāra,vāra,Ngày (trong tuần),Day (of week),noun,"vṛhaspativāra|somavāra|śukravāra",Từ tiếng Phạn chỉ ngày trong tuần,dina;divasa,71
+tithi,tithi,Ngày âm lịch,Lunar day,noun,"pratipattithi|pūrṇimātithi",Từ tiếng Phạn chỉ ngày âm lịch,nakṣatra;pakṣa,42
+pakṣa,pakṣa,Nửa tháng (âm lịch),Lunar fortnight,noun,"śuklapakṣa|kṛṣṇapakṣa",Từ tiếng Phạn chỉ nửa tháng trăng tròn/khuyết,tithi;māsa,38
+vaṅun,vaṅun,Tăng (pha trăng),Waxing (moon phase),adjective,"vaṅun· vulān·|vaṅun· tithi",Từ tiếng Chăm chỉ giai đoạn trăng lên,pakṣa;pūrṇa,41
+liṅ,liṅ,Giảm (pha trăng),Waning (moon phase),adjective,"liṅ vulān·|liṅ tithi",Từ tiếng Chăm chỉ giai đoạn trăng xuống,vaṅun;pakṣa,36
+oy,oy,Cho; trao; ban phát,Give; bestow; grant,verb,"oy· dhūpa|oy· bhūmi|kāla oy·",Động từ tiếng Chăm chỉ việc trao tặng,dāna;prada,89
+urāṅ,urāṅ,Người; con người,Person; people,noun,"urāṅ· niy·|urāṅ· campa|nan urāṅ·",Danh từ tiếng Chăm chỉ người,jana;manusa,124
+campa,campa,Chiêm Thành; Champa,Champa (kingdom),proper noun,"rājya campa|urāṅ· campa|bhūmimaṇḍala śrī campa",Tên gọi vương quốc Champa,campāpura;campādeśa,156
+mandira,mandira,Đền thờ; miếu,Temple; shrine,noun,"mandira śiva|karaṇa mandira",Từ tiếng Phạn chỉ đền thờ,devālaya;kūṭa,47
+kūṭa,kūṭa,Tháp; đỉnh tháp,Tower; spire,noun,"kūṭa mandira|śikhara kūṭa",Từ tiếng Phạn chỉ tháp hoặc đỉnh tháp,mandira;prāsāda,39
+prāsāda,prāsāda,Cung điện; lâu đài,Palace; castle,noun,"karaṇa prāsāda|śrī prāsāda",Từ tiếng Phạn chỉ cung điện,mandira;harmya,31
+bhūmi,bhūmi,Đất; đất đai,Land; earth,noun,"oy· bhūmi|bhūmi niy·",Từ tiếng Phạn chỉ đất đai,bhūmimaṇḍala;prithivī,73
+dhūpa,dhūpa,Hương; trầm hương,Incense; fragrance,noun,"oy· dhūpa|dhūpa dīpa",Từ tiếng Phạn chỉ hương thơm dâng cúng,gandha;agaru,28
+dīpa,dīpa,Đèn; ngọn đèn,Lamp; light,noun,"dhūpa dīpa|dīpa pradīpa",Từ tiếng Phạn chỉ ngọn đèn cúng,pradīpa;jyoti,32
+kumāra,kumāra,Hoàng tử; con trai,Prince; son,noun,"rājakumāra|śrī kumāra",Từ tiếng Phạn chỉ hoàng tử,yuvarāja;putra,41
+devī,devī,Nữ thần; hoàng hậu,Goddess; queen,noun,"śrī devī|mahādevī|sthāpita devī",Từ tiếng Phạn chỉ nữ thần hoặc hoàng hậu,deva;mātā,58
+mātā,mātā,Mẹ; thân mẫu,Mother; maternal,noun,"śrī mātā|devī mātā",Từ tiếng Phạn chỉ người mẹ,devī;janani,36
+pitā,pitā,Cha; phụ thân,Father; paternal,noun,"śrī pitā|mahārāja pitā",Từ tiếng Phạn chỉ người cha,tāta;janaka,33
+guru,guru,Thầy; sư phụ; người hướng dẫn,Teacher; master; guide,noun,"śrī guru|mahāguru|guru dharma",Từ tiếng Phạn chỉ thầy giáo hoặc bậc thầy,ācārya;upādhyāya,27
+śiṣya,śiṣya,Đệ tử; học trò,Disciple; student,noun,"śiṣya guru|mahāśiṣya",Từ tiếng Phạn chỉ học trò,chela;vidyārthī,19
+jana,jana,Người dân; dân chúng,People; folk,noun,"jana niy·|rāja jana",Từ tiếng Phạn chỉ người dân,urāṅ;praja,67

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "34544987064",
+    "project_id": "cham-aiforlife",
+    "storage_bucket": "cham-aiforlife.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:34544987064:android:a672124394daa660e87d4d",
+        "android_client_info": {
+          "package_name": "com.aiforlife.cham"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfNyOmd04ErrBnD4B1vaKFavOXS7EC9qM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
